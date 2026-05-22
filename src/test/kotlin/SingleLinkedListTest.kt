@@ -1,4 +1,5 @@
 import org.example.SingleLinkedList
+import org.example.SingleLinkedList.Companion.singleLinkedListOf
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -100,5 +101,33 @@ class SingleLinkedListTest {
 
         list[2] = 5
         assertEquals(5, list[2])
+    }
+
+    // Тест 1: addFirst добавляет в начало
+    @Test
+    fun testAddFirst() {
+        val list = singleLinkedListOf(2, 3)
+        list.addFirst(1)
+        assertEquals(3, list.size)
+        assertEquals(1, list[0])
+        assertEquals(2, list[1])
+    }
+
+    // Тест 2: итератор обходит все элементы
+    @Test
+    fun testIterator() {
+        val list = singleLinkedListOf(10, 20, 30)
+        val result = mutableListOf<Int>()
+        for (item in list) result.add(item)
+        assertEquals(listOf(10, 20, 30), result)
+    }
+
+    // Тест 3: remove несуществующего элемента возвращает false
+    @Test
+    fun testRemoveNotFound() {
+        val list = singleLinkedListOf(1, 2, 3)
+        val removed = list.remove(99)
+        assertFalse(removed)
+        assertEquals(3, list.size)
     }
 }
